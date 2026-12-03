@@ -1,0 +1,17 @@
+<!-- templates/common/menu.html -->
+ <div th:fragment="sidebar">
+    <aside style="width: 200px; padding: 10px; background: #f0f0f0;">
+        <ul>
+            <li><a href="/home">ホーム</a></li>
+            <li><a href="/mypage">マイページ</a></li>
+            <li><a href="/bbs">掲示板</a></li>
+            <li th:if="${loginUser != null && loginUser.role == 'admin'}">
+                <a href="/admin/users">ユーザ管理</a>
+            </li>
+        </ul>
+
+        <form action="/logout" method="get">
+            <button type="submit">ログアウト</button>
+        </form>
+    <aside>
+ </div>
